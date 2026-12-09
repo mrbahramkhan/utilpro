@@ -1,0 +1,49 @@
+# UtilPro
+
+> Free online tools (calculators, converters and PDF tools) and step-by-step guides for everyday problems, with a focus on Pakistan. No signup is needed, and the built-in tools run in the visitor's browser.
+
+## Tools
+- [Age Calculator — Calculate Your Exact Age](https://utilpro.vercel.app/tools/age-calculator.html): Calculate your exact age in years, months, days, hours, and minutes from your date of birth. Free online age calculator with instant results.
+- [BMI Calculator — Check Your Body Mass Index Free](https://utilpro.vercel.app/tools/bmi-calculator.html): Calculate your BMI (Body Mass Index) instantly. Enter your weight and height to get your BMI score and health category — underweight, normal, overweight, or obese.
+- [Currency Converter — PKR, USD, EUR, GBP, AED](https://utilpro.vercel.app/tools/currency-converter.html): Convert PKR to USD, EUR, GBP, AED, SAR and 15+ currencies. Free online currency converter with reference exchange rates for Pakistan.
+- [Date Difference Calculator — Days Between Two Dates](https://utilpro.vercel.app/tools/date-difference.html): Calculate the exact number of days, weeks, months, and years between any two dates. Free online date difference calculator — perfect for deadlines and anniversaries.
+- [Loan EMI Calculator — Free Monthly EMI Calculator](https://utilpro.vercel.app/tools/emi-calculator.html): Calculate your loan EMI (Equated Monthly Installment) for home loan, car loan, or personal loan. Get instant results with full amortization breakdown.
+- [Strong Password Generator — Free & Secure](https://utilpro.vercel.app/tools/password-generator.html): Generate strong, random passwords instantly. Customize length, include uppercase, numbers, and symbols. Your passwords are never stored or sent anywhere.
+- [Free PDF Tools: Merge, Split, PDF to Excel & Word](https://utilpro.vercel.app/tools/pdf-tools.html): Free PDF tools that run in your browser: merge, split, rotate, convert PDF to Excel, Word and images, and more. No signup, no upload.
+- [Percentage Calculator — Free Online % Calculator](https://utilpro.vercel.app/tools/percentage-calculator.html): Calculate percentages instantly. Find X% of Y, percentage increase/decrease, or what percentage X is of Y. Free online tool.
+- [Time Zone Converter — World Clock & Time Converter](https://utilpro.vercel.app/tools/timezone-converter.html): Convert time between Pakistan (PKT), USA, UK, UAE, Saudi Arabia and 18 major world time zones. Free online time zone converter with live clock.
+- [Unit Converter — kg, meters, liters, °C & More](https://utilpro.vercel.app/tools/unit-converter.html): Free online unit converter. Convert weight (kg/lbs), length (km/miles/feet), temperature (Celsius/Fahrenheit), volume (liters/gallons) and more instantly.
+
+## Guides: Mobile Fix
+- [Android Phone Running Slow? 10 Easy Fixes (2026)](https://utilpro.vercel.app/blog/mobile-fix/android-phone-slow-fix.html): Is your Android phone lagging, freezing, or running slow? Fix it in 10 simple steps without factory reset. Works on Samsung, Xiaomi, Oppo, Vivo and all Android phones.
+- [Facebook Account Locked? How to Recover It (2026)](https://utilpro.vercel.app/blog/mobile-fix/facebook-account-locked.html): Facebook account locked or disabled? Learn how to recover your Facebook account step by step — including identity verification, appeals, and account recovery.
+- [Instagram Login Problem Fix — Can't Log In to Instagram 2026](https://utilpro.vercel.app/blog/mobile-fix/instagram-login-problem.html): Can't log into Instagram? Fix Instagram login problems including wrong password, account disabled, 2FA issues, and error messages with this step-by-step guide.
+- [Mobile Data Not Working? 8 Fixes for Android & iPhone (2026)](https://utilpro.vercel.app/blog/mobile-fix/mobile-data-not-working.html): Mobile data not working on your phone? Fix 4G/5G data not working on Android and iPhone with these 8 step-by-step solutions. Works for all networks.
+- [WhatsApp OTP Not Received? 10 Proven Fixes (2026)](https://utilpro.vercel.app/blog/mobile-fix/whatsapp-otp-not-received.html): WhatsApp verification code not received? Fix it in minutes with these 10 proven solutions for Android and iPhone. Works for new installs and reinstalls.
+
+## Guides: Govt Services
+- [How to Check BISP Payment Online — SMS & App Method 2026](https://utilpro.vercel.app/blog/govt-services/bisp-payment-check.html): Check your Benazir Income Support Programme (BISP) payment status via SMS, app, and website. Find out if your BISP installment has been released in 2026.
+- [CNIC Verification Online via NADRA — Complete Guide 2026](https://utilpro.vercel.app/blog/govt-services/cnic-verification-nadra.html): How to verify your CNIC number online through NADRA in Pakistan. 3 methods: SMS to 7000, NADRA website, and NADRA app. Check CNIC validity instantly.
+- [How to Check Electricity Bill Online in Pakistan 2026](https://utilpro.vercel.app/blog/govt-services/electricity-bill-online.html): Check your electricity bill online in Pakistan — LESCO, IESCO, FESCO, MEPCO, HESCO, PESCO, QESCO, GEPCO, SEPCO. Enter reference number for instant bill details.
+- [Download Duplicate Gas Bill Online: SNGPL & SSGCL 2026](https://utilpro.vercel.app/blog/govt-services/gas-bill-duplicate.html): Download duplicate gas bill online from SNGPL and SSGCL in Pakistan. Check gas bill amount, download PDF, and pay online. Step-by-step guide for 2026.
+- [Pakistan Passport Tracking Online (2026)](https://utilpro.vercel.app/blog/govt-services/passport-tracking-pakistan.html): Track your Pakistan passport application status online. Check passport ready status, delivery tracking, and passport renewal process via official DGIP portal.
+
+## Guides: Education
+- [BISE Result Check Online by Roll Number 2026](https://utilpro.vercel.app/blog/education/bise-result-check.html): Check BISE result online by roll number for matric (9th, 10th) and inter (11th, 12th) for all Pakistan boards — BISE Lahore, Karachi, Rawalpindi, Peshawar and more.
+- [Class 9 Past Papers Download — All Subjects All Boards 2026](https://utilpro.vercel.app/blog/education/class-9-past-papers.html): Download class 9 past papers for all Pakistan boards. Get 9th class past papers for Physics, Chemistry, Math, Biology, English, Urdu and all subjects.
+- [Free Online Study Notes Pakistan, Class 9 to 12](https://utilpro.vercel.app/blog/education/online-study-notes.html): Download free study notes, summaries, and guides for class 9, 10, 11, 12 in Pakistan. Physics, Chemistry, Math, Biology, English notes PDF.
+- [Scholarship List Pakistan 2026: Govt & Private](https://utilpro.vercel.app/blog/education/scholarship-list-pakistan-2026.html): Complete list of scholarships in Pakistan for 2026 — HEC scholarships, BISP Waseela-e-Taleem, Punjab Endowment Fund, private scholarships and more.
+- [University Admission Dates Pakistan 2026](https://utilpro.vercel.app/blog/education/university-admission-dates.html): University admission dates for 2026 in Pakistan. Check admission schedules for MBBS, Engineering, Business, Arts programs at top Pakistani universities.
+
+## Guides: Tech Fix
+- [App Not Opening or Crashing? Fix It in Minutes (2026)](https://utilpro.vercel.app/blog/tech-fix/app-not-opening-crash.html): Fix apps that won't open, keep crashing, or freeze on Android, iPhone, and Windows. Works for all apps including WhatsApp, Instagram, Chrome, and games.
+- [Laptop Running Slow on Windows 11? 12 Easy Fixes (2026)](https://utilpro.vercel.app/blog/tech-fix/laptop-slow-windows-11.html): Speed up your slow Windows 11 laptop with 12 proven fixes. No reinstall needed. Fix lag, freezing, startup slowness and high CPU usage on Windows 11.
+- [Phone Overheating? 10 Causes & Instant Fixes (2026)](https://utilpro.vercel.app/blog/tech-fix/phone-overheating.html): Stop your phone from overheating with these 10 proven solutions. Fix Android and iPhone heat issues caused by apps, charging, gaming, and software bugs.
+- [WhatsApp Backup Not Restoring? Fix It Step by Step (2026)](https://utilpro.vercel.app/blog/tech-fix/whatsapp-backup-restore.html): Fix WhatsApp backup restore issues on Android and iPhone. Recover WhatsApp chats from Google Drive, iCloud, or local backup when restore fails.
+- [WiFi Connected But No Internet? Fix It Now (2026)](https://utilpro.vercel.app/blog/tech-fix/wifi-connected-no-internet.html): Fix the WiFi connected but no internet error on Windows 11, Android, and iPhone. Solve DNS errors, IP conflicts, and router issues step by step.
+
+## About the site
+- [About UtilPro](https://utilpro.vercel.app/about.html): who we are and what the site offers.
+- [Privacy Policy](https://utilpro.vercel.app/privacy.html): how data and cookies are handled.
+- [Terms of Use](https://utilpro.vercel.app/terms.html): terms for using the site.
+- [Contact](https://utilpro.vercel.app/contact.html): how to reach us.

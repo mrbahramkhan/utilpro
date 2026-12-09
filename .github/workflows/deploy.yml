@@ -1,76 +1,63 @@
-# =====================================================
-# UtilPro — Full Automation Pipeline
-# GitHub → Netlify auto-deploys (already connected)
-# This workflow adds: SEO ping + Health check
-# =====================================================
-name: 🚀 UtilPro Auto Pipeline
+name: Post-deploy checks
+
+# Runs after every push to main. It does NOT deploy anything (Vercel/Netlify do that);
+# it waits for the live site to serve this commit, tells IndexNow-compatible search engines
+# (Bing, Yandex and others) about the pages, and checks that important files load.
+# Google's and Bing's old "sitemap ping" endpoints no longer work, so none is used here.
+# For Google: submit sitemap.xml once in Search Console.
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: post-deploy
+  cancel-in-progress: true
+
+env:
+  SITE: https://utilpro.vercel.app
+  INDEXNOW_KEY: utilpro2026seoaeo
+
 jobs:
-
-  # ─── JOB 1: SEO PING ──────────────────────────────
-  seo-ping:
-    name: 🔍 Ping Search Engines
+  verify-and-notify:
     runs-on: ubuntu-latest
     steps:
-      - name: ⏳ Wait for Netlify deploy (60s)
-        run: sleep 60
+      - uses: actions/checkout@v4
 
-      - name: 📡 Ping Google Sitemap
+      - name: Wait until the live site serves this build
         run: |
-          curl -s "https://www.google.com/ping?sitemap=https://utilpro.netlify.app/sitemap.xml" || true
-          echo "✅ Google pinged"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /tmp/home.html -w '%{http_code}' "$SITE/")
+            if [ "$code" = "200" ] && grep -q "rel=\"canonical\" href=\"$SITE/\"" /tmp/home.html; then
+              echo "The live site is serving the new build."
+              echo "live=1" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::$SITE is not serving this commit after 5 minutes. Check that Vercel is connected to this repository (Project > Settings > Git) and that the latest deployment succeeded."
 
-      - name: 📡 Ping Bing Sitemap
+      - name: Tell IndexNow search engines about the pages
+        if: env.live == '1'
         run: |
-          curl -s "https://www.bing.com/ping?sitemap=https://utilpro.netlify.app/sitemap.xml" || true
-          echo "✅ Bing pinged"
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          site = os.environ['SITE']; key = os.environ['INDEXNOW_KEY']
+          urls = re.findall(r'<loc>(.*?)</loc>', open('sitemap.xml', encoding='utf-8').read())
+          body = json.dumps({"host": site.replace('https://', ''), "key": key, "keyLocation": site + '/' + key + '.txt', "urlList": urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'}, method='POST')
+          try:
+              print('IndexNow answered HTTP', urllib.request.urlopen(req, timeout=30).status, 'for', len(urls), 'URLs')
+          except Exception as e:
+              print('::warning::IndexNow request failed:', e)
+          PY
 
-      - name: 📡 Ping IndexNow (fast indexing)
+      - name: Check that important files load
+        if: env.live == '1'
         run: |
-          curl -s "https://api.indexnow.org/indexnow?url=https://utilpro.netlify.app/sitemap.xml&key=utilpro2026" || true
-          echo "✅ IndexNow pinged"
-
-  # ─── JOB 2: HEALTH CHECK ──────────────────────────
-  health-check:
-    name: ✅ Health Check
-    runs-on: ubuntu-latest
-    needs: seo-ping
-    steps:
-      - name: 🏠 Homepage
-        run: |
-          S=$(curl -s -o /dev/null -w "%{http_code}" https://utilpro.netlify.app/)
-          echo "Homepage: HTTP $S"; [ "$S" = "200" ] && echo "✅ OK" || echo "⚠️ Issue"
-
-      - name: 📄 PDF Tools
-        run: |
-          S=$(curl -s -o /dev/null -w "%{http_code}" https://utilpro.netlify.app/tools/pdf-tools.html)
-          echo "PDF Tools: HTTP $S"; [ "$S" = "200" ] && echo "✅ OK" || echo "⚠️ Issue"
-
-      - name: 🔧 EMI Calculator
-        run: |
-          S=$(curl -s -o /dev/null -w "%{http_code}" https://utilpro.netlify.app/tools/emi-calculator.html)
-          echo "EMI Calc: HTTP $S"; [ "$S" = "200" ] && echo "✅ OK" || echo "⚠️ Issue"
-
-      - name: 🗺️ Sitemap
-        run: |
-          S=$(curl -s -o /dev/null -w "%{http_code}" https://utilpro.netlify.app/sitemap.xml)
-          echo "Sitemap: HTTP $S"; [ "$S" = "200" ] && echo "✅ OK" || echo "⚠️ Issue"
-
-      - name: 🔐 Admin Panel
-        run: |
-          S=$(curl -s -o /dev/null -w "%{http_code}" https://utilpro.netlify.app/admin.html)
-          echo "Admin: HTTP $S"; [ "$S" = "200" ] && echo "✅ OK" || echo "⚠️ Issue"
-
-      - name: 🎉 Summary
-        run: |
-          echo "================================================"
-          echo "  ✅ UtilPro is live at utilpro.netlify.app"
-          echo "  📊 GA4: G-X52KR4FG9X tracking active"
-          echo "  💰 AdSense: ca-pub-3332637557301277"
-          echo "  🔍 SEO pings sent to Google + Bing"
-          echo "================================================"
+          for p in "" robots.txt sitemap.xml tools/pdf-tools.html libs/pdf.min.js libs/pdf.worker.min.js libs/xlsx.full.min.js libs/pdf-lib.min.js libs/jszip.min.js "$INDEXNOW_KEY.txt"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/$p")
+            echo "$code  /$p"
+            if [ "$code" != "200" ]; then echo "::warning::/$p returned HTTP $code"; fi
+          done

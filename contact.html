@@ -15,7 +15,26 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/improvements.css">
   <link rel="stylesheet" href="css/lang-theme.css">
+  
+
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3332637557301277" crossorigin="anonymous"></script>
+  <!-- utilpro:seo -->
+  <link rel="canonical" href="https://utilpro.vercel.app/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UtilPro">
+  <meta property="og:url" content="https://utilpro.vercel.app/contact.html">
+  <meta property="og:image" content="https://utilpro.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://utilpro.vercel.app/og-image.png">
+  <meta property="og:title" content="Contact UtilPro — Get in Touch">
+  <meta property="og:description" content="Contact UtilPro for feedback, bug reports, content suggestions, or advertising inquiries.">
+  <meta name="twitter:title" content="Contact UtilPro — Get in Touch">
+  <meta name="twitter:description" content="Contact UtilPro for feedback, bug reports, content suggestions, or advertising inquiries.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact UtilPro — Get in Touch","url":"https://utilpro.vercel.app/contact.html","description":"Contact UtilPro for feedback, bug reports, content suggestions, or advertising inquiries.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"UtilPro","url":"https://utilpro.vercel.app/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://utilpro.vercel.app/"},{"@type":"ListItem","position":2,"name":"Contact UtilPro — Get in Touch","item":"https://utilpro.vercel.app/contact.html"}]}</script>
+  <!-- /utilpro:seo -->
 </head>
 <body>
 <header class="header"><div class="container"><nav class="nav">
@@ -52,21 +71,21 @@
     <div>
       <div class="tool-card-main">
         <h2 style="margin-bottom:20px;">Send a Message</h2>
-        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Enter your name"></div>
-        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Your Name</label><input type="text" id="cf-name" placeholder="Enter your name"></div>
+        <div class="form-group"><label>Your Email Address</label><input type="email" id="cf-email" placeholder="your@email.com"></div>
         <div class="form-group">
           <label>Subject</label>
-          <select><option>Bug Report</option><option>Content Suggestion</option><option>Tool Request</option><option>Advertising</option><option>Other</option></select>
+          <select id="cf-subject"><option>Bug Report</option><option>Content Suggestion</option><option>Tool Request</option><option>Advertising</option><option>Other</option></select>
         </div>
-        <div class="form-group"><label>Message</label><textarea style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:8px; font-size:0.95rem; min-height:120px; outline:none; resize:vertical;" placeholder="Describe your issue or suggestion..."></textarea></div>
-        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="this.textContent='✅ Message Sent!'; this.style.background='#34a853';">📨 Send Message</button>
-        <p style="font-size:0.8rem; color:var(--text-light); margin-top:10px; margin-bottom:0;">We typically respond within 24–48 hours.</p>
+        <div class="form-group"><label>Message</label><textarea id="cf-message" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:8px; font-size:0.95rem; min-height:120px; outline:none; resize:vertical;" placeholder="Describe your issue or suggestion..."></textarea></div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="utilproMail()">📨 Open in my email app</button>
+        <p style="font-size:0.8rem; color:var(--text-light); margin-top:10px; margin-bottom:0;">This opens your own email app with the message filled in. Nothing is sent from this page.</p>
       </div>
     </div>
     <div>
       <div class="sidebar-widget" style="margin-bottom:16px;">
         <h4>📧 Email</h4>
-        <p style="font-size:0.9rem; margin:0;">hello@utilpro.net</p>
+        <p style="font-size:0.9rem; margin:0;"><a id="cf-mail-link" href="mailto:hello@utilpro.net">hello@utilpro.net</a></p>
       </div>
       <div class="sidebar-widget" style="margin-bottom:16px;">
         <h4>🐛 Report a Bug</h4>
@@ -83,6 +102,9 @@
     </div>
   </div>
 </div></section>
+<!-- utilpro:contactnote -->
+<section style="max-width:860px;margin:28px auto;padding:0 20px;line-height:1.75;color:var(--text-mid)"><h2 style="font-size:1.2rem;font-weight:700;margin-bottom:10px;color:var(--text-dark)">What to include in your message</h2><ul style="margin:0 0 0 22px"><li>The name of the tool or guide you are writing about, or its web address.</li><li>For a problem with a tool: what you did, what you expected and what happened instead. The device and browser you use also help.</li><li>For a correction to a guide: the step or detail that is wrong and, if you have one, the official source that shows the right information.</li></ul></section>
+<!-- /utilpro:contactnote -->
 <footer class="footer"><div class="container"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2026 UtilPro | <a href="index.html" style="color:rgba(255,255,255,0.6);">Home</a> | <a href="privacy.html" style="color:rgba(255,255,255,0.6);">Privacy Policy</a></p></div></div></footer>
 <button class="scroll-top" id="scrollTop">↑</button>
 <script src="js/main.js"></script>
@@ -90,4 +112,12 @@
 <script src="js/themes.js"></script>
 <script src="js/ads.js"></script>
 <script src="js/performance.js"></script>
+<script>
+var CONTACT_EMAIL = 'hello@utilpro.net';
+function utilproMail() {
+  var g = function (id) { return (document.getElementById(id) || {}).value || ''; };
+  var body = 'Name: ' + g('cf-name') + '\nReply-to: ' + g('cf-email') + '\n\n' + g('cf-message');
+  window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[UtilPro] ' + g('cf-subject')) + '&body=' + encodeURIComponent(body);
+}
+</script>
 </body></html>

@@ -14,7 +14,7 @@
 // 🔧 CONFIGURATION — EDIT THESE VALUES
 // ============================================================
 const ADSENSE_CONFIG = {
-  publisherId: 'ca-pub-XXXXXXXXXXXXXXXX',   // ← Replace with your Publisher ID
+  publisherId: 'ca-pub-3332637557301277',
 
   // Ad Unit IDs — create these in AdSense > Ads > By ad unit
   adUnits: {
@@ -30,7 +30,7 @@ const ADSENSE_CONFIG = {
   // Feature flags
   lazyLoad:         true,    // Load ads only when near viewport (better CWV scores)
   autoAds:          true,    // Let Google place additional ads automatically
-  demoMode:         true,    // Set false after AdSense approval — removes placeholder UI
+  demoMode:         true,    // true = no real ad units configured yet, so ad boxes stay hidden. Set false once units exist.
   respectDNT:       false,   // Set true to respect Do Not Track headers
 };
 
@@ -40,6 +40,7 @@ const ADSENSE_CONFIG = {
 // ============================================================
 (function injectAdSense() {
   if (ADSENSE_CONFIG.demoMode) return; // Skip in demo mode
+  if (document.querySelector('script[src*="adsbygoogle.js"]')) return; // the page already loads the official tag
 
   const script = document.createElement('script');
   script.async = true;
@@ -103,32 +104,8 @@ function renderAdSlots() {
 // DEMO MODE — Shows styled placeholder ads before approval
 // ============================================================
 function renderDemoAds() {
-  document.querySelectorAll('.ad-slot').forEach(el => {
-    const isHorizontal = el.classList.contains('ad-slot-horizontal') || el.classList.contains('ad-slot-banner');
-    const isSidebar = el.style.height === '250px' || el.style.height === '300px';
-
-    el.style.cssText = `
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #f8f9fc 0%, #e8edf5 100%);
-      border: 1.5px dashed #b8c7e0;
-      border-radius: 8px;
-      width: 100%;
-      min-height: ${isHorizontal ? '90px' : isSidebar ? '250px' : '90px'};
-      margin: 16px 0;
-      position: relative;
-      overflow: hidden;
-    `;
-
-    el.innerHTML = `
-      <div style="text-align:center; padding:12px;">
-        <div style="font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:#94a3b8; font-weight:600; margin-bottom:4px;">Advertisement</div>
-        <div style="font-size:0.75rem; color:#cbd5e1;">Your ad will appear here</div>
-        ${!isHorizontal ? '<div style="font-size:0.65rem; color:#e2e8f0; margin-top:6px;">300 × 250</div>' : ''}
-      </div>
-    `;
-  });
+  // Before real ad units exist, show nothing rather than empty 'Advertisement' boxes.
+  document.querySelectorAll('.ad-slot').forEach(el => { el.style.display = 'none'; });
 }
 
 // ============================================================
