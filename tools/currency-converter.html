@@ -35,7 +35,7 @@
   <meta name="twitter:description" content="Convert PKR to USD, EUR, GBP, AED, SAR and 15+ currencies. Free online currency converter with reference exchange rates for Pakistan.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Converter","url":"https://utilpro.vercel.app/tools/currency-converter.html","description":"Convert PKR to USD, EUR, GBP, AED, SAR and 15+ currencies. Free online currency converter with reference exchange rates for Pakistan.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://utilpro.vercel.app/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://utilpro.vercel.app/tools/"},{"@type":"ListItem","position":3,"name":"Currency Converter","item":"https://utilpro.vercel.app/tools/currency-converter.html"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these live exchange rates?","acceptedAnswer":{"@type":"Answer","text":"No. UtilPro shows approximate reference rates, not live market rates. For a real transaction use your bank, an exchange company or the State Bank of Pakistan."}},{"@type":"Question","name":"Which currencies can I convert?","acceptedAnswer":{"@type":"Answer","text":"The converter focuses on the Pakistani rupee (PKR) and other major currencies such as USD, EUR, GBP, AED and SAR. The full list is in the drop-down menu."}},{"@type":"Question","name":"Can I rely on it for remittances or business payments?","acceptedAnswer":{"@type":"Answer","text":"Use it for quick estimates only. Actual rates and fees differ by bank, exchange company and day."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these live exchange rates?","acceptedAnswer":{"@type":"Answer","text":"When the page opens, UtilPro tries to load current market reference rates and shows when they were updated. If they cannot be loaded, it falls back to reference rates stored on the page (last updated by hand in June 2026) and says so. Neither is the rate a bank or exchange company will give you, so for a real transaction check your bank, an exchange company or the State Bank of Pakistan."}},{"@type":"Question","name":"Which currencies can I convert?","acceptedAnswer":{"@type":"Answer","text":"The converter focuses on the Pakistani rupee (PKR) and other major currencies such as USD, EUR, GBP, AED and SAR. The full list is in the drop-down menu."}},{"@type":"Question","name":"Can I rely on it for remittances or business payments?","acceptedAnswer":{"@type":"Answer","text":"Use it for quick estimates only. Actual rates and fees differ by bank, exchange company and day."}}]}</script>
   <!-- /utilpro:seo -->
 </head>
 <body>
@@ -81,7 +81,7 @@
     <div class="ad-slot ad-slot-horizontal" style="margin-bottom:28px;"><div>📢 Advertisement</div></div>
 
     <div class="tool-card-main">
-      <div class="warning-box" style="margin-bottom:20px;">
+      <div class="warning-box" id="rateNote" style="margin-bottom:20px;">
         ⚠️ <strong>Note:</strong> These are reference exchange rates (approximate as of June 2026). For live rates, please check your bank or State Bank of Pakistan website.
       </div>
 
@@ -116,7 +116,7 @@
 
     <!-- Quick rates table -->
     <div class="tool-card-main" style="margin-top:24px;">
-      <h3 style="margin-bottom:18px;">📊 PKR Exchange Rates (Reference, June 2026)</h3>
+      <h3 id="rateHeading" style="margin-bottom:18px;">📊 PKR Exchange Rates (stored reference rates, June 2026)</h3>
       <div style="overflow-x:auto;">
         <table style="width:100%; border-collapse:collapse; font-size:0.88rem;">
           <thead>
@@ -135,10 +135,10 @@
   </div>
 </div>
 <!-- utilpro:about -->
-<section class="about-tool" style="max-width:860px;margin:36px auto;padding:0 20px;line-height:1.75;color:var(--text-mid)"><h2 style="font-size:1.35rem;font-weight:700;margin-bottom:12px;color:var(--text-dark)">About the Currency Converter</h2><p style="margin:0 0 12px">The converter multiplies your amount by a reference exchange rate stored on this page: <code>converted amount = amount × rate</code>. The rates were entered by hand and last updated in <strong>June 2026</strong>, so they can differ noticeably from today’s market. They are meant for quick estimates, not for transactions.</p><h3 style="font-size:1.05rem;margin:18px 0 8px;color:var(--text-dark)">Why your bank’s rate will be different</h3><ul style="margin:0 0 14px 22px"><li style="margin-bottom:6px">Banks and exchange companies add a margin to the market rate, so the rate you are offered is usually worse than the one you see online.</li><li style="margin-bottom:6px">Rates move during the day and differ between buying and selling.</li><li style="margin-bottom:6px">Transfer fees are charged separately.</li></ul><p style="margin:0 0 12px">For remittances or business payments, compare the actual rate and total fee offered by your bank, exchange company or transfer service on the day. The State Bank of Pakistan publishes official interbank rates on its website.</p></section>
+<section class="about-tool" style="max-width:860px;margin:36px auto;padding:0 20px;line-height:1.75;color:var(--text-mid)"><h2 style="font-size:1.35rem;font-weight:700;margin-bottom:12px;color:var(--text-dark)">About the Currency Converter</h2><p style="margin:0 0 12px">The converter multiplies your amount by a reference exchange rate: <code>converted amount = amount × rate</code>. When the page opens it tries to load current market reference rates and shows when they were updated. If that fails, it uses rates stored on the page that were last updated by hand in <strong>June 2026</strong>, which can differ noticeably from today’s market. Either way they are meant for quick estimates, not for transactions.</p><h3 style="font-size:1.05rem;margin:18px 0 8px;color:var(--text-dark)">Why your bank’s rate will be different</h3><ul style="margin:0 0 14px 22px"><li style="margin-bottom:6px">Banks and exchange companies add a margin to the market rate, so the rate you are offered is usually worse than the one you see online.</li><li style="margin-bottom:6px">Rates move during the day and differ between buying and selling.</li><li style="margin-bottom:6px">Transfer fees are charged separately.</li></ul><p style="margin:0 0 12px">For remittances or business payments, compare the actual rate and total fee offered by your bank, exchange company or transfer service on the day. The State Bank of Pakistan publishes official interbank rates on its website.</p></section>
 <!-- /utilpro:about -->
 <!-- utilpro:faq -->
-<section class="faq-section" style="max-width:860px;margin:36px auto;padding:0 20px"><h2 style="font-size:1.35rem;font-weight:700;margin-bottom:16px">Frequently asked questions</h2><details style="border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--bg-white)"><summary style="padding:13px 16px;cursor:pointer;font-weight:600">Are these live exchange rates?</summary><p style="padding:0 16px 14px;margin:0;line-height:1.7;color:var(--text-mid)">No. UtilPro shows approximate reference rates, not live market rates. For a real transaction use your bank, an exchange company or the State Bank of Pakistan.</p></details><details style="border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--bg-white)"><summary style="padding:13px 16px;cursor:pointer;font-weight:600">Which currencies can I convert?</summary><p style="padding:0 16px 14px;margin:0;line-height:1.7;color:var(--text-mid)">The converter focuses on the Pakistani rupee (PKR) and other major currencies such as USD, EUR, GBP, AED and SAR. The full list is in the drop-down menu.</p></details><details style="border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--bg-white)"><summary style="padding:13px 16px;cursor:pointer;font-weight:600">Can I rely on it for remittances or business payments?</summary><p style="padding:0 16px 14px;margin:0;line-height:1.7;color:var(--text-mid)">Use it for quick estimates only. Actual rates and fees differ by bank, exchange company and day.</p></details></section>
+<section class="faq-section" style="max-width:860px;margin:36px auto;padding:0 20px"><h2 style="font-size:1.35rem;font-weight:700;margin-bottom:16px">Frequently asked questions</h2><details style="border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--bg-white)"><summary style="padding:13px 16px;cursor:pointer;font-weight:600">Are these live exchange rates?</summary><p style="padding:0 16px 14px;margin:0;line-height:1.7;color:var(--text-mid)">When the page opens, UtilPro tries to load current market reference rates and shows when they were updated. If they cannot be loaded, it falls back to reference rates stored on the page (last updated by hand in June 2026) and says so. Neither is the rate a bank or exchange company will give you, so for a real transaction check your bank, an exchange company or the State Bank of Pakistan.</p></details><details style="border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--bg-white)"><summary style="padding:13px 16px;cursor:pointer;font-weight:600">Which currencies can I convert?</summary><p style="padding:0 16px 14px;margin:0;line-height:1.7;color:var(--text-mid)">The converter focuses on the Pakistani rupee (PKR) and other major currencies such as USD, EUR, GBP, AED and SAR. The full list is in the drop-down menu.</p></details><details style="border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--bg-white)"><summary style="padding:13px 16px;cursor:pointer;font-weight:600">Can I rely on it for remittances or business payments?</summary><p style="padding:0 16px 14px;margin:0;line-height:1.7;color:var(--text-mid)">Use it for quick estimates only. Actual rates and fees differ by bank, exchange company and day.</p></details></section>
 <!-- /utilpro:faq -->
 <footer class="footer"><div class="container"><div class="footer-bottom" style="border-top:none;padding-top:0;"><p>© 2026 UtilPro | Reference rates only — not for financial transactions</p></div></div><!-- utilpro:legal -->
 <div class="container" style="text-align:center;padding:4px 0 22px;font-size:.85rem"><a href="../privacy.html" style="color:rgba(255,255,255,.75);margin:0 6px">Privacy Policy</a> · <a href="../terms.html" style="color:rgba(255,255,255,.75);margin:0 6px">Terms of Use</a> · <a href="../about.html" style="color:rgba(255,255,255,.75);margin:0 6px">About</a> · <a href="../contact.html" style="color:rgba(255,255,255,.75);margin:0 6px">Contact</a></div>
@@ -181,18 +181,22 @@ Object.entries(currencies).forEach(([code, data]) => {
 fromSel.value = 'USD';
 toSel.value = 'PKR';
 
-// Build rates table
+// Build rates table (rebuilt when fresh rates arrive)
 const tbody = document.getElementById('ratesTable');
-Object.entries(currencies).filter(([c]) => c !== 'PKR').forEach(([code, data], i) => {
-  const pkrPer1 = data.rate;
-  const unitPerPKR = (1 / data.rate).toFixed(6);
-  tbody.innerHTML += `
+function buildTable() {
+  tbody.innerHTML = '';
+  Object.entries(currencies).filter(([c]) => c !== 'PKR').forEach(([code, data], i) => {
+    const pkrPer1 = data.rate;
+    const unitPerPKR = (1 / data.rate).toFixed(6);
+    tbody.innerHTML += `
     <tr style="background:${i%2===0?'#fff':'#f8f9fc'}">
       <td style="padding:9px 14px;">${data.flag} ${code} — ${data.name}</td>
       <td style="padding:9px 14px; text-align:right; font-family:monospace;">${unitPerPKR}</td>
       <td style="padding:9px 14px; text-align:right; font-family:monospace; font-weight:600; color:var(--primary);">₨ ${pkrPer1.toFixed(2)}</td>
     </tr>`;
-});
+  });
+}
+buildTable();
 
 function convert() {
   const amount = parseFloat(document.getElementById('amount').value) || 0;
@@ -215,6 +219,30 @@ function swapCurrencies() {
 }
 
 convert();
+
+// Try to load current reference rates; if anything fails or looks wrong, the stored June 2026 rates stay in use.
+async function loadLiveRates() {
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+    if (!res.ok) return;
+    const j = await res.json();
+    if (j.result !== 'success' || !j.rates || !(j.rates.PKR > 50 && j.rates.PKR < 2000)) return;
+    let updated = 0;
+    Object.keys(currencies).forEach(code => {
+      if (code === 'PKR' || !(j.rates[code] > 0)) return;
+      const fresh = j.rates.PKR / j.rates[code], old = currencies[code].rate;
+      if (fresh > old / 2 && fresh < old * 2) { currencies[code].rate = fresh; updated++; }   // ignore implausible values
+    });
+    if (updated < 5) return;
+    const t = j.time_last_update_utc ? new Date(j.time_last_update_utc) : null;
+    const stamp = t && !isNaN(t) ? t.toUTCString().replace('GMT', 'UTC') : 'recently';
+    document.getElementById('rateNote').innerHTML = '✅ <strong>Current reference rates loaded</strong> (updated ' + stamp + '; source: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>). These are market reference rates, not what a bank or exchange company will give you.';
+    document.getElementById('rateHeading').textContent = '📊 PKR Exchange Rates (current reference rates)';
+    buildTable();
+    convert();
+  } catch (e) { /* offline or blocked: keep the stored rates */ }
+}
+loadLiveRates();
 </script>
 </body>
 </html>
