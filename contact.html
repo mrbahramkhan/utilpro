@@ -71,33 +71,32 @@
     <div>
       <div class="tool-card-main">
         <h2 style="margin-bottom:20px;">Send a Message</h2>
-        <div class="form-group"><label>Your Name</label><input type="text" id="cf-name" placeholder="Enter your name"></div>
-        <div class="form-group"><label>Your Email Address</label><input type="email" id="cf-email" placeholder="your@email.com"></div>
         <div class="form-group">
-          <label>Subject</label>
-          <select id="cf-subject"><option>Bug Report</option><option>Content Suggestion</option><option>Tool Request</option><option>Advertising</option><option>Other</option></select>
+          <label>What is it about?</label>
+          <select id="cf-subject"><option>Problem with a tool</option><option>Correction to a guide</option><option>Suggestion for a new tool or guide</option><option>Advertising or partnership</option><option>Other</option></select>
         </div>
-        <div class="form-group"><label>Message</label><textarea id="cf-message" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:8px; font-size:0.95rem; min-height:120px; outline:none; resize:vertical;" placeholder="Describe your issue or suggestion..."></textarea></div>
-        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="utilproMail()">📨 Open in my email app</button>
+        <div class="form-group"><label>Message</label><textarea id="cf-message" style="width:100%; padding:12px 16px; border:1.5px solid var(--border); border-radius:8px; font-size:0.95rem; min-height:120px; outline:none; resize:vertical;" placeholder="Include the page address and what went wrong, or what you would like to see..."></textarea></div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="utilproIssue()">📨 Continue on GitHub</button>
+        <p style="font-size:0.8rem; color:var(--text-light); margin-top:10px; margin-bottom:0;">Your message opens as a <strong>public</strong> issue on GitHub, so <strong>do not include your CNIC, phone number, password or any one-time code</strong>. A free GitHub account is needed to submit it.</p>
         <p style="font-size:0.8rem; color:var(--text-light); margin-top:10px; margin-bottom:0;">This opens your own email app with the message filled in. Nothing is sent from this page.</p>
       </div>
     </div>
     <div>
       <div class="sidebar-widget" style="margin-bottom:16px;">
-        <h4>📧 Email</h4>
-        <p style="font-size:0.9rem; margin:0;"><a id="cf-mail-link" href="mailto:hello@utilpro.net">hello@utilpro.net</a></p>
+        <h4>🐙 Public issue tracker</h4>
+      <p style="font-size:0.9rem; margin:0;">You can also browse and open issues directly at <a href="https://github.com/mrbahramkhan/utilpro/issues" target="_blank" rel="noopener">github.com/mrbahramkhan/utilpro/issues</a>.</p>
       </div>
       <div class="sidebar-widget" style="margin-bottom:16px;">
         <h4>🐛 Report a Bug</h4>
-        <p style="font-size:0.9rem; margin:0;">Found something broken? Use the contact form and select "Bug Report." Include the page URL and what went wrong.</p>
+        <p style="font-size:0.9rem; margin:0;">Found something broken? Choose “Problem with a tool” and include the page address and what went wrong.</p>
       </div>
       <div class="sidebar-widget" style="margin-bottom:16px;">
         <h4>💡 Suggest a Tool</h4>
-        <p style="font-size:0.9rem; margin:0;">Have an idea for a tool you'd like us to build? Select "Tool Request" and describe what it should do.</p>
+        <p style="font-size:0.9rem; margin:0;">Have an idea for a tool you'd like us to build? Choose “Suggestion for a new tool or guide” and describe what it should do.</p>
       </div>
       <div class="sidebar-widget">
         <h4>📢 Advertising</h4>
-        <p style="font-size:0.9rem; margin:0;">For advertising inquiries, select "Advertising" and include your website and campaign details.</p>
+        <p style="font-size:0.9rem; margin:0;">For advertising inquiries, choose “Advertising or partnership” and describe your proposal, without private contact details.</p>
       </div>
     </div>
   </div>
@@ -113,11 +112,12 @@
 <script src="js/ads.js"></script>
 <script src="js/performance.js"></script>
 <script>
-var CONTACT_EMAIL = 'hello@utilpro.net';
-function utilproMail() {
+function utilproIssue() {
   var g = function (id) { return (document.getElementById(id) || {}).value || ''; };
-  var body = 'Name: ' + g('cf-name') + '\nReply-to: ' + g('cf-email') + '\n\n' + g('cf-message');
-  window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('[UtilPro] ' + g('cf-subject')) + '&body=' + encodeURIComponent(body);
+  var msg = g('cf-message').trim();
+  if (!msg) { alert('Please write your message first.'); return; }
+  var title = '[' + g('cf-subject') + '] ' + msg.replace(/\s+/g, ' ').slice(0, 60);
+  window.open('https://github.com/mrbahramkhan/utilpro/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 </script>
 </body></html>
