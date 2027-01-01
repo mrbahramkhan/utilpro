@@ -1,3 +1,12 @@
+/* Older addresses forward to the main site. */
+(function () {
+  var h = location.hostname;
+  if (/\.github\.io$/.test(h) || /\.netlify\.app$/.test(h)) {
+    var p = location.pathname.replace(/^\/utilpro(?=\/|$)/, '');
+    location.replace('https://tools.ambmi.com' + p + location.search + location.hash);
+  }
+})();
+
 // ===== UTILPRO - MAIN JS =====
 
 // Mobile menu toggle

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /adsense-setup.html
 
-Sitemap: https://utilpro.vercel.app/sitemap.xml
+Sitemap: https://tools.ambmi.com/sitemap.xml

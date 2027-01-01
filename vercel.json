@@ -49,5 +49,40 @@
       "source": "/admin",
       "destination": "/admin.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "utilpro.vercel.app"
+        }
+      ],
+      "destination": "https://tools.ambmi.com/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "utilproold.vercel.app"
+        }
+      ],
+      "destination": "https://tools.ambmi.com/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "utilpro.ambmi.com"
+        }
+      ],
+      "destination": "https://tools.ambmi.com/",
+      "permanent": true
+    }
   ]
 }
