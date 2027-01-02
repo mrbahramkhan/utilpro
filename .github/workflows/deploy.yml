@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SITE: https://utilpro.vercel.app
+  SITE: https://tools.ambmi.com
   INDEXNOW_KEY: utilpro2026seoaeo
 
 jobs:
